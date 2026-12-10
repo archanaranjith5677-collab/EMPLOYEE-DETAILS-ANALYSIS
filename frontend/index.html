@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Details Analysis</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="topbar">
+        <div>
+            <p class="eyebrow">Employee Analytics</p>
+            <h1>Employee Details Dashboard</h1>
+        </div>
+        <button id="resetFilters" class="secondary-button" type="button">Reset filters</button>
+    </header>
+
+    <main class="container">
+        <section class="kpi-grid" aria-label="Employee KPIs">
+            <article class="kpi-card"><span>Total employees</span><strong id="totalEmployees">-</strong></article>
+            <article class="kpi-card accent-red"><span>Attrition rate</span><strong id="attritionRate">-</strong></article>
+            <article class="kpi-card"><span>Average age</span><strong id="averageAge">-</strong></article>
+            <article class="kpi-card"><span>Average tenure</span><strong id="averageTenure">-</strong></article>
+            <article class="kpi-card"><span>Bench rate</span><strong id="benchRate">-</strong></article>
+        </section>
+
+        <section class="filter-panel" aria-label="Dashboard filters">
+            <label>City<select id="cityFilter"><option value="">All cities</option></select></label>
+            <label>Gender<select id="genderFilter"><option value="">All genders</option></select></label>
+            <label>Education<select id="educationFilter"><option value="">All education</option></select></label>
+            <label>Payment tier<select id="paymentFilter"><option value="">All tiers</option></select></label>
+        </section>
+
+        <section class="chart-grid">
+            <article class="panel"><h2>Attrition by education</h2><canvas id="educationChart"></canvas></article>
+            <article class="panel"><h2>Joining-year trend</h2><canvas id="joiningChart"></canvas></article>
+            <article class="panel"><h2>Gender split</h2><canvas id="genderChart"></canvas></article>
+            <article class="panel"><h2>Bench status</h2><canvas id="benchChart"></canvas></article>
+            <article class="panel panel-wide"><h2>Age distribution</h2><canvas id="ageChart"></canvas></article>
+        </section>
+
+        <section class="panel table-panel">
+            <div class="table-heading">
+                <h2>Employee data</h2>
+                <input id="tableSearch" type="search" placeholder="Search the filtered rows">
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th data-column="Education">Education</th>
+                            <th data-column="JoiningYear">Joining year</th>
+                            <th data-column="City">City</th>
+                            <th data-column="PaymentTier">Tier</th>
+                            <th data-column="Age">Age</th>
+                            <th data-column="Gender">Gender</th>
+                            <th data-column="EverBenched">Benched</th>
+                            <th data-column="ExperienceInCurrentDomain">Experience</th>
+                            <th data-column="LeaveOrNot">Left</th>
+                        </tr>
+                    </thead>
+                    <tbody id="employeeRows"></tbody>
+                </table>
+            </div>
+            <p id="tableCount" class="table-count"></p>
+        </section>
+    </main>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
